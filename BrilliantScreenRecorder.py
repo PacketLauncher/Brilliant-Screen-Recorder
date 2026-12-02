@@ -3120,6 +3120,9 @@ try:
                 webcam_cfg[layer+'_show'] = bool(webcam_cfg[layer])
 except (OSError, ValueError):
     pass
+for layer in ('mask', 'decoration'):
+    if webcam_cfg[layer]:
+        webcam_cfg[layer] = os.path.normpath(webcam_cfg[layer])
 if not webcam_cfg['device_version']:
     webcam_cfg.update(device=0, device_name='', device_version=1)
 if not webcam_cfg['offset_version']:
@@ -4373,7 +4376,7 @@ def open_webcam_settings():
         webcam_cfg.update(mask=p,mx=.5,my=.5); path.set(p); image_changed('mask',p)
     def browse():
         p=filedialog.askopenfilename(parent=win,filetypes=[('Images','*.png *.bmp *.jpg *.jpeg *.webp'),('All files','*.*')])
-        if p: mask_set(p)
+        if p: mask_set(os.path.normpath(p))
     ttk.Button(buttons,style='Webcam.TButton',text='Browse...',command=browse).pack(side='left',padx=(0,px(6)))
     ttk.Button(buttons,style='Webcam.TButton',text='X',width=3,command=lambda:mask_set('')).pack(side='left')
     show_checks['mask']=ttk.Checkbutton(buttons,style='Webcam.TCheckbutton',text='Show',variable=show_vars['mask'],command=lambda:show_changed('mask'))
@@ -4517,7 +4520,7 @@ def open_webcam_settings():
         webcam_cfg.update(decoration=p,snapped=True); artpath.set(p); image_changed('decoration',p)
     def art_browse():
         p=filedialog.askopenfilename(parent=win,filetypes=[('Images','*.png *.bmp *.jpg *.jpeg *.webp'),('All files','*.*')])
-        if p: art_set(p)
+        if p: art_set(os.path.normpath(p))
     ttk.Button(artbuttons,style='Webcam.TButton',text='Browse...',command=art_browse).pack(side='left',padx=(0,px(6)))
     ttk.Button(artbuttons,style='Webcam.TButton',text='X',width=3,command=lambda:art_set('')).pack(side='left')
     show_checks['decoration']=ttk.Checkbutton(artbuttons,style='Webcam.TCheckbutton',text='Show',variable=show_vars['decoration'],command=lambda:show_changed('decoration'))
@@ -4757,6 +4760,8 @@ try:
         key_cfg.update({k:v for k,v in saved.items() if k in key_defaults})
         if saved.get('animation') == 'Instant': key_cfg['fade'] = 0
 except (OSError, ValueError): pass
+if key_cfg['sound']:
+    key_cfg['sound'] = os.path.normpath(key_cfg['sound'])
 key_cfg['fade'] = max(0, min(1000, key_cfg['fade']))
 key_hwnd = None
 key_dialog = None
@@ -5356,7 +5361,7 @@ def open_key_settings():
     f=line(''); check(f,'play_sound','SFX').pack(side='left'); sound_entry=ttk.Entry(f,textvariable=var('sound'),width=13,style='Keys.TEntry'); sound_entry.pack(side='left',fill='x',expand=True,padx=px(4))
     def browse():
         path=filedialog.askopenfilename(parent=win,filetypes=[('Sound effects','*.wav *.ogg *.mp3'),('WAV','*.wav'),('OGG','*.ogg'),('MP3','*.mp3')]);
-        if path: var('sound').set(path)
+        if path: var('sound').set(os.path.normpath(path))
     test_stop=None; test_thread=None; test_job=None; test_errors=queue.SimpleQueue()
     def test_poll():
         nonlocal test_job,test_thread
