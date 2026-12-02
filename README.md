@@ -4,6 +4,7 @@ A simple, yet powerful screen recording app for personal use, with webcam overla
 ## Author
 Gal Shemesh (PacketLauncher)
 https://github.com/packetlauncher
+https://galshemesh.itch.io
 
 # Personal notice
 I programmed this app with a lot of thought of making a **FREE** screen capturing app for Windows, with a simple interface for the best user experience! It runs in the tray icons area so it doesn’t take taskbar space, ready to use whenever you need it. While it's provided free, if you happen to like and use it, it would be very helpful and encouraging for me if you donate for the hard work and time I invested in it on my itch.io account, at https://galshemesh.itch.io.
