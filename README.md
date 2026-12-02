@@ -17,5 +17,5 @@ Please refer to the README.txt in the release package to learn how to use it.
 
 ## Changelog
 v1.0.0.0
-TBA
+December 12, 2026
 - Initial release.
